@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Forms & Unless Master</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #00cec9;
+            --unless-color: #e67e22;
+            --success: #00b894;
+            --danger: #d63031;
+            --bg: #f5f6fa;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+            color: #2d3436;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; }
+
+        header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+
+        .section {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 { color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .unless-title { color: var(--unless-color); }
+
+        .note-box {
+            background: #fff3e0;
+            border-left: 5px solid var(--unless-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .formula {
+            display: inline-block;
+            background: #2d3436;
+            color: #fab1a0;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 1.1em;
+        }
+
+        /* Quiz Styles */
+        .quiz-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            border-top: 8px solid var(--primary);
+        }
+
+        .progress-container { width: 100%; height: 10px; background: #eee; border-radius: 5px; margin-bottom: 20px; }
+        #progress-bar { height: 100%; background: var(--primary); width: 0%; border-radius: 5px; transition: 0.3s; }
+
+        .question-text { font-size: 1.2em; font-weight: 600; margin-bottom: 20px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media (max-width: 500px) { .options-grid { grid-template-columns: 1fr; } }
+
+        .btn-opt {
+            padding: 15px;
+            border: 2px solid #f1f2f6;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .btn-opt:hover { border-color: var(--primary); background: #f9f9f9; }
+        .btn-opt.correct { background: var(--success) !important; color: white; border-color: var(--success); }
+        .btn-opt.wrong { background: var(--danger) !important; color: white; border-color: var(--danger); }
+
+        .feedback { margin-top: 20px; padding: 15px; border-radius: 10px; display: none; }
+        .next-btn {
+            display: none; width: 100%; margin-top: 20px; padding: 15px;
+            background: var(--primary); color: white; border: none; border-radius: 12px;
+            font-weight: bold; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Will, Be Going To & Unless</h1>
+        <p>เรียนรู้การใช้รูปอนาคตและประโยคเงื่อนไข</p>
+    </header>
+
+    <div class="section">
+        <h2 class="unless-title">💡 การใช้ Unless (ถ้าไม่...)</h2>
+        <p><strong>Unless</strong> มีความหมายเท่ากับ <strong>"If... not"</strong> (ถ้าไม่...) มักใช้ในประโยคเงื่อนไขคู่กับ <strong>Will</strong></p>
+        
+        <div class="note-box">
+            <strong>โครงสร้าง:</strong> <br>
+            <span class="formula">Unless + Present Simple, ...will/won't + Verb 1</span>
+        </div>
+
+        <p><strong>ตัวอย่าง:</strong></p>
+        <ul>
+            <li><strong>Unless</strong> it rains, we <strong>will</strong> go to the park. <br>
+                <small>(ถ้าฝนไม่ตก พวกเราจะไปสวนสาธารณะ)</small></li>
+            <li>I <strong>won't</strong> go <strong>unless</strong> you come with me. <br>
+                <small>(ฉันจะไม่ไป ถ้าคุณไม่มากับฉัน)</small></li>
+        </ul>
+        <p style="color: #d63031;">⚠️ <strong>ข้อควรระวัง:</strong> หลัง Unless ห้ามใช้รูปปฏิเสธซ้อน (เพราะ Unless แปลว่า "ไม่" ในตัวอยู่แล้ว)</p>
+    </div>
+
+    <div class="section">
+        <h2>📝 สรุป Will vs Be Going To</h2>
+        <table style="width:100%; border-collapse: collapse;">
+            <tr style="background: #f8f9fa;">
+                <th style="padding:10px; border:1px solid #ddd;">Will</th>
+                <th style="padding:10px; border:1px solid #ddd;">Be Going To</th>
+            </tr>
+            <tr>
+                <td style="padding:10px; border:1px solid #ddd;">คิดสด, สัญญา, อาสา, เดา</td>
+                <td style="padding:10px; border:1px solid #ddd;">วางแผนแล้ว, มีหลักฐานเห็นชัด</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="quiz-card">
+        <div class="progress-container"><div id="progress-bar"></div></div>
+        <div id="quiz-app">
+            <div id="q-count" style="margin-bottom:10px; color:#636e72;">Question 1 of 20</div>
+            <div class="question-text" id="q-text">Loading...</div>
+            <div class="options-grid" id="options"></div>
+            <div class="feedback" id="feedback"></div>
+            <button class="next-btn" id="btn-next">ถัดไป →</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        // Will & Be Going To (1-15)
+        { q: "The phone is ringing! - I ____ get it.", options: ["will", "am going to"], correct: 0, reason: "ตัดสินใจทันที (Spontaneous)" },
+        { q: "Look! That glass ____ fall off the table.", options: ["will", "is going to"], correct: 1, reason: "มีหลักฐานเห็นชัด (Evidence)" },
+        { q: "I ____ travel to Japan next month. I've bought the tickets.", options: ["will", "am going to"], correct: 1, reason: "วางแผนไว้แล้ว (Planned)" },
+        { q: "I promise I ____ tell anyone your secret.", options: ["won't", "am not going to"], correct: 0, reason: "การให้คำสัญญา (Promise)" },
+        { q: "A: Why are you turning on the TV? <br>B: I ____ watch the news.", options: ["will", "am going to"], correct: 1, reason: "มีความตั้งใจไว้ก่อนแล้ว" },
+        { q: "I think it ____ be a cold winter this year.", options: ["will", "is going to"], correct: 0, reason: "เดาจากความรู้สึก (Prediction)" },
+        { q: "Wait! I ____ open the door for you.", options: ["will", "am going to"], correct: 0, reason: "อาสาช่วยเหลือ (Offering help)" },
+        { q: "We ____ have a party on Friday. We've invited everyone.", options: ["will", "are going to"], correct: 1, reason: "วางแผนไว้เรียบร้อยแล้ว" },
+        { q: "Watch out! You ____ hit that tree!", options: ["will", "are going to"], correct: 1, reason: "หลักฐานชัดเจนตรงหน้า" },
+        { q: "I'm tired. I think I ____ go to bed now.", options: ["will", "am going to"], correct: 0, reason: "ตัดสินใจเดี๋ยวนั้น" },
+        { q: "They ____ probably arrive at 8 PM.", options: ["will", "are going to"], correct: 0, reason: "Probably มักใช้กับ Will" },
+        { q: "A: What would you like to drink? <br>B: I ____ have an orange juice.", options: ["will", "am going to"], correct: 0, reason: "ตัดสินใจขณะสั่ง" },
+        { q: "I ____ study medicine. That's my dream.", options: ["will", "am going to"], correct: 1, reason: "ความตั้งใจที่วางแผนไว้" },
+        { q: "The sky is so blue. It ____ be a beautiful day.", options: ["will", "is going to"], correct: 1, reason: "ทำนายจากสิ่งที่เห็น" },
+        { q: "I ____ help you with your homework if you want.", options: ["will", "am going to"], correct: 0, reason: "อาสา (Offering)" },
+        
+        // Unless (16-20)
+        { q: "We will be late ____ we leave now.", options: ["if", "unless"], correct: 1, reason: "แปลว่า 'ถ้าไม่' (เราจะสายถ้าเราไม่ไปตอนนี้)" },
+        { q: "Unless she ____ harder, she will fail the exam.", options: ["studies", "doesn't study"], correct: 0, reason: "หลัง Unless ห้ามใช้รูปปฏิเสธ เพราะ Unless มีความหมายเชิงลบอยู่แล้ว" },
+        { q: "I won't go to the party ____ you come with me.", options: ["if", "unless"], correct: 1, reason: "แปลว่า 'ถ้าคุณไม่มากับฉัน'" },
+        { q: "Unless it ____ tomorrow, we'll go for a picnic.", options: ["rains", "will rain"], correct: 0, reason: "หลัง Unless ใช้ Present Simple (V.1)" },
+        { q: "____ you hurry up, you will miss the bus.", options: ["If", "Unless"], correct: 1, reason: "ความหมายคือ 'ถ้าคุณไม่รีบ'" }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    const qText = document.getElementById('q-text');
+    const optionsGrid = document.getElementById('options');
+    const feedback = document.getElementById('feedback');
+    const btnNext = document.getElementById('btn-next');
+    const progressBar = document.getElementById('progress-bar');
+    const qCount = document.getElementById('q-count');
+
+    function initQuiz() {
+        feedback.style.display = 'none';
+        btnNext.style.display = 'none';
+        const q = questions[currentQ];
+        qCount.innerText = `คำถามที่ ${currentQ + 1} จาก ${questions.length}`;
+        qText.innerHTML = q.q;
+        progressBar.style.width = `${((currentQ) / questions.length) * 100}%`;
+        optionsGrid.innerHTML = '';
+        q.options.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'btn-opt';
+            btn.innerText = opt;
+            btn.onclick = () => selectOption(i);
+            optionsGrid.appendChild(btn);
+        });
+    }
+
+    function selectOption(idx) {
+        const correct = questions[currentQ].correct;
+        const btns = optionsGrid.getElementsByClassName('btn-opt');
+        if(idx === correct) {
+            btns[idx].classList.add('correct');
+            score++;
+            feedback.style.background = '#e1f5fe';
+            feedback.innerHTML = `✅ <strong>ถูกต้อง!</strong> <br>${questions[currentQ].reason}`;
+        } else {
+            btns[idx].classList.add('wrong');
+            btns[correct].classList.add('correct');
+            feedback.style.background = '#ffebee';
+            feedback.innerHTML = `❌ <strong>ผิดจ้า...</strong> <br>${questions[currentQ].reason}`;
+        }
+        Array.from(btns).forEach(b => b.disabled = true);
+        feedback.style.display = 'block';
+        btnNext.style.display = 'block';
+    }
+
+    btnNext.onclick = () => {
+        currentQ++;
+        if(currentQ < questions.length) {
+            initQuiz();
+        } else {
+            showResult();
+        }
+    };
+
+    function showResult() {
+        progressBar.style.width = '100%';
+        document.getElementById('quiz-app').innerHTML = `
+            <div style="text-align:center; padding: 20px;">
+                <h2>เก่งมาก! ทำจบแล้ว</h2>
+                <div style="font-size: 4em; color: var(--primary); font-weight: bold;">${score}/${questions.length}</div>
+                <button onclick="location.reload()" style="margin-top: 20px; padding: 15px 30px; background: var(--secondary); border:none; border-radius:10px; color:white; cursor:pointer; font-weight:bold;">เริ่มใหม่</button>
+            </div>
+        `;
+    }
+
+    initQuiz();
+</script>
+
+</body>
+</html>
